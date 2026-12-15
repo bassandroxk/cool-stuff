@@ -1,10 +1,10 @@
-<html></html>
+<html>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>★ VERMINDICK // NEW DROP ★</title>
+  <title>📼 [VERMINDICK] :: UNRELEASED_TAPE.wav</title>
   <style>
     * {
       box-sizing: border-box;
@@ -12,276 +12,360 @@
       padding: 0;
     }
 
-    /* Wild neon retro background with subtle cyber grid */
     body {
-      font-family: "Courier New", Courier, monospace, -apple-system, sans-serif;
-      background-color: #0d001a;
-      background-image: 
-        radial-gradient(circle at 10% 20%, rgba(255, 0, 128, 0.3) 0%, transparent 40%),
-        radial-gradient(circle at 90% 80%, rgba(0, 255, 255, 0.25) 0%, transparent 40%),
-        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
-      color: #ffffff;
+      background-color: #050508;
+      color: #00ff66;
+      font-family: "Courier New", Courier, monospace;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px 14px;
+      padding: 16px 12px;
       overflow-x: hidden;
+      position: relative;
     }
 
-    /* Top marquee scrolling banner */
-    .marquee-container {
+    /* CRT Scanline overlay effect */
+    body::before {
+      content: " ";
+      display: block;
+      position: fixed;
+      top: 0; left: 0; bottom: 0; right: 0;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.45) 50%), 
+                  linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.04));
+      z-index: 999;
+      background-size: 100% 3px, 6px 100%;
+      pointer-events: none;
+    }
+
+    /* Top Marquee Warning */
+    .ticker {
       width: 100%;
-      max-width: 420px;
-      background: #ffe600;
-      color: #000000;
+      max-width: 440px;
+      background: #ff0055;
+      color: #ffffff;
+      font-size: 11px;
       font-weight: 900;
-      font-size: 12px;
-      padding: 6px 0;
-      margin-bottom: 16px;
-      border: 3px solid #000000;
-      box-shadow: 4px 4px 0px #ff007f;
+      padding: 4px 0;
+      margin-bottom: 12px;
+      border: 2px solid #00ff66;
+      box-shadow: 4px 4px 0px #00e5ff;
       overflow: hidden;
       white-space: nowrap;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 1.5px;
     }
 
-    .marquee-content {
+    .ticker-inner {
       display: inline-block;
-      animation: marquee 10s linear infinite;
+      animation: scroll 9s linear infinite;
     }
 
-    @keyframes marquee {
+    @keyframes scroll {
       0% { transform: translateX(100%); }
       100% { transform: translateX(-100%); }
     }
 
-    /* Maximalist Card */
-    .box {
-      background: #14052b;
-      border: 4px solid #00ffff;
-      border-radius: 18px;
-      padding: 24px 18px;
+    /* Main Console Container */
+    .terminal-box {
+      background: #0d0d14;
+      border: 3px solid #00ff66;
+      border-radius: 12px;
+      padding: 20px 14px;
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       text-align: center;
-      box-shadow: 8px 8px 0px #ff007f, 16px 16px 0px #ffe600;
+      box-shadow: 6px 6px 0px #ff0055, 12px 12px 0px #00e5ff;
       position: relative;
     }
 
-    /* ASCII Artwork Display */
-    .ascii-art {
-      font-family: monospace;
+    /* Terminal Window Header Bar */
+    .window-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1a1a2b;
+      border: 1px solid #33334d;
+      padding: 4px 8px;
+      margin-bottom: 14px;
       font-size: 11px;
-      line-height: 1.15;
-      color: #00ffcc;
-      text-shadow: 0 0 8px rgba(0, 255, 204, 0.8);
-      background: #000000;
-      border: 2px dashed #ff007f;
-      border-radius: 12px;
-      padding: 12px 6px;
-      margin-bottom: 16px;
-      white-space: pre;
-      overflow-x: auto;
+      color: #ffff00;
     }
 
-    /* Animated CSS Audio Equalizer */
-    .equalizer {
+    .window-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot.r { background: #ff0055; }
+    .dot.y { background: #ffee00; }
+    .dot.g { background: #00ff66; }
+
+    /* ASCII Boombox Canvas */
+    .ascii-wrapper {
+      background: #000000;
+      border: 2px solid #ff0055;
+      padding: 10px 4px;
+      margin-bottom: 14px;
+      border-radius: 6px;
+      box-shadow: inset 0 0 10px rgba(255, 0, 85, 0.4);
+    }
+
+    .ascii-art {
+      font-family: monospace;
+      font-size: 10px;
+      line-height: 1.12;
+      color: #00e5ff;
+      text-shadow: 0 0 6px #00e5ff;
+      white-space: pre;
+      overflow-x: auto;
+      margin: 0 auto;
+    }
+
+    /* Blinking REC indicator */
+    .status-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .rec-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #ff0055;
+    }
+
+    .rec-circle {
+      width: 10px;
+      height: 10px;
+      background: #ff0055;
+      border-radius: 50%;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.1; }
+    }
+
+    .format-badge {
+      color: #ffee00;
+      border: 1px solid #ffee00;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    /* Sound Spectrum Visualizer */
+    .spectrum {
       display: flex;
       justify-content: center;
       align-items: flex-end;
-      gap: 5px;
-      height: 36px;
-      margin: 14px auto;
-    }
-
-    .bar {
-      width: 8px;
-      background: linear-gradient(to top, #ffe600, #ff007f, #00ffff);
-      border-radius: 3px;
-      animation: bounce 0.8s ease-in-out infinite alternate;
-    }
-
-    .bar:nth-child(1) { height: 18px; animation-delay: 0.1s; }
-    .bar:nth-child(2) { height: 32px; animation-delay: 0.35s; }
-    .bar:nth-child(3) { height: 14px; animation-delay: 0.15s; }
-    .bar:nth-child(4) { height: 28px; animation-delay: 0.45s; }
-    .bar:nth-child(5) { height: 36px; animation-delay: 0.25s; }
-    .bar:nth-child(6) { height: 20px; animation-delay: 0.5s; }
-    .bar:nth-child(7) { height: 30px; animation-delay: 0.2s; }
-
-    @keyframes bounce {
-      0% { height: 8px; opacity: 0.6; }
-      100% { height: 36px; opacity: 1; filter: drop-shadow(0 0 6px #ff007f); }
-    }
-
-    /* Title & Tags */
-    .tag {
-      display: inline-block;
-      background: #ff007f;
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 11px;
+      gap: 4px;
+      height: 38px;
+      margin-bottom: 16px;
+      background: rgba(0, 0, 0, 0.5);
       padding: 4px 10px;
-      border: 2px solid #000;
-      box-shadow: 2px 2px 0px #00ffff;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-      transform: rotate(-2deg);
+      border-radius: 6px;
+      border: 1px solid #222233;
     }
 
-    h1 {
-      font-size: 26px;
+    .eq-bar {
+      flex: 1;
+      max-width: 12px;
+      background: linear-gradient(to top, #00ff66, #ffee00, #ff0055);
+      border-radius: 2px;
+      animation: jump 0.7s ease-in-out infinite alternate;
+    }
+
+    .eq-bar:nth-child(1) { height: 12px; animation-delay: 0.05s; }
+    .eq-bar:nth-child(2) { height: 26px; animation-delay: 0.25s; }
+    .eq-bar:nth-child(3) { height: 18px; animation-delay: 0.15s; }
+    .eq-bar:nth-child(4) { height: 34px; animation-delay: 0.4s; }
+    .eq-bar:nth-child(5) { height: 22px; animation-delay: 0.2s; }
+    .eq-bar:nth-child(6) { height: 36px; animation-delay: 0.35s; }
+    .eq-bar:nth-child(7) { height: 16px; animation-delay: 0.1s; }
+    .eq-bar:nth-child(8) { height: 28px; animation-delay: 0.3s; }
+    .eq-bar:nth-child(9) { height: 20px; animation-delay: 0.18s; }
+
+    @keyframes jump {
+      0% { height: 6px; }
+      100% { height: 36px; filter: brightness(1.3); }
+    }
+
+    /* Headings */
+    h1.track-title {
+      font-size: 21px;
       font-weight: 900;
+      color: #ffffff;
       text-transform: uppercase;
       letter-spacing: 1px;
-      color: #fffb00;
-      text-shadow: 3px 3px 0px #ff007f;
+      text-shadow: 2px 2px 0px #ff0055, -2px -2px 0px #00e5ff;
       margin-bottom: 4px;
     }
 
-    p.artist-sub {
-      font-size: 13px;
-      color: #00ffff;
-      font-weight: 700;
-      margin-bottom: 20px;
-      text-shadow: 0 0 6px rgba(0, 255, 255, 0.5);
+    p.track-artist {
+      font-size: 12px;
+      color: #00ff66;
+      margin-bottom: 16px;
+      letter-spacing: 1px;
     }
 
-    .btn-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    /* Giant Rickroll Song Button */
-    .rick-btn {
-      display: block;
-      width: 100%;
-      padding: 18px 14px;
-      background: linear-gradient(90deg, #ff007f, #ffe600, #00ffff);
-      background-size: 200% auto;
-      color: #000000;
-      font-family: "Courier New", Courier, monospace, sans-serif;
-      font-size: 18px;
-      font-weight: 900;
-      text-decoration: none;
-      text-transform: uppercase;
-      border: 3px solid #ffffff;
-      border-radius: 14px;
-      box-shadow: 5px 5px 0px #ffffff;
-      transition: all 0.15s ease;
-      animation: shift-bg 3s linear infinite;
-    }
-
-    @keyframes shift-bg {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    .rick-btn:active {
-      transform: translate(4px, 4px);
-      box-shadow: 1px 1px 0px #ffffff;
-    }
-
-    /* Secondary Profile Link */
-    .social-btn {
+    /* Giant Retro Play Trigger Button */
+    .play-btn {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       width: 100%;
-      padding: 12px 14px;
-      background: #000000;
-      color: #00ffff;
-      font-weight: 700;
-      font-size: 14px;
+      padding: 16px 12px;
+      background: #ffee00;
+      color: #000000;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 17px;
+      font-weight: 900;
       text-decoration: none;
-      border: 2px solid #00ffff;
-      border-radius: 10px;
-      box-shadow: 4px 4px 0px #ff007f;
-      transition: all 0.15s ease;
-    }
-
-    .social-btn:active {
-      transform: translate(3px, 3px);
-      box-shadow: 1px 1px 0px #ff007f;
-    }
-
-    /* Footer / Ticker */
-    .footer-glitch {
-      margin-top: 20px;
-      font-size: 10px;
-      color: #9d8db3;
-      letter-spacing: 0.5px;
       text-transform: uppercase;
+      border: 3px solid #ffffff;
+      border-radius: 8px;
+      box-shadow: 5px 5px 0px #ff0055;
+      transition: all 0.1s ease;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+
+    .play-btn:active {
+      transform: translate(4px, 4px);
+      box-shadow: 1px 1px 0px #ff0055;
+      background: #00ff66;
+    }
+
+    /* Sub Button (IG Handle) */
+    .sub-btn {
+      display: block;
+      width: 100%;
+      padding: 11px 12px;
+      background: #000000;
+      color: #00e5ff;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 2px solid #00e5ff;
+      border-radius: 6px;
+      box-shadow: 3px 3px 0px #00ff66;
+      transition: all 0.1s ease;
+    }
+
+    .sub-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #00ff66;
+    }
+
+    /* Terminal Footer */
+    .system-footer {
+      margin-top: 16px;
+      font-size: 10px;
+      color: #666688;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px dashed #33334d;
+      padding-top: 8px;
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Scrolling Tape Ticker -->
-  <div class="marquee-container">
-    <div class="marquee-content">
-      ★ UNRELEASED MASTER TRACK ★ PLAY AT MAXIMUM VOLUME ★ DIRECT CASSETTE RIP ★ VERMINDICK EXCLUSIVE ★
+  <!-- Cyber Ticker Banner -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      ⚠ RAW AUDIO DROP ⚠ UNCOMPRESSED FLAC ⚠ TAP BUTTON TO DECRYPT ⚠ VERMINDICK AUDIO LABS ⚠
     </div>
   </div>
 
-  <div class="box">
-    <!-- ASCII Cassette Tape Artwork -->
-    <pre class="ascii-art">
- _________________________________
-|  _____________________________  |
-| | ♫  SIDE A: "MY FIRST SONG"  | |
-| |_____________________________| |
-|    (O)                 (O)      |
-|    | |===|=========|===| |      |
-|____\_/___[ 45 RPM ]____\_/______|
-    </pre>
+  <!-- Main Terminal Card -->
+  <div class="terminal-box">
 
-    <!-- Animated Equalizer Bars -->
-    <div class="equalizer">
-      <div class="bar"></div>
-      <div class="bar"></div>
-      <div class="bar"></div>
-      <div class="bar"></div>
-      <div class="bar"></div>
-      <div class="bar"></div>
-      <div class="bar"></div>
+    <div class="window-bar">
+      <div class="window-dots">
+        <span class="dot r"></span>
+        <span class="dot y"></span>
+        <span class="dot g"></span>
+      </div>
+      <span>PLAYER_v2.06.exe</span>
+      <span>[LIVE]</span>
     </div>
 
-    <span class="tag">✦ WORLD PREMIERE ✦</span>
-    <h1>DEBUT SINGLE</h1>
-    <p class="artist-sub">PRODUCED BY @VERMINDICK</p>
-
-    <div class="btn-stack">
-      <!-- Rickroll Hook with GoatCounter tracking -->
-      <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="rick-btn"
-         data-goatcounter-click="rickroll-first-song"
-         data-goatcounter-title="Played Rickroll (this is my first song :) )">
-        ▶ this is my first song :)
-      </a>
-
-      <!-- Secondary Instagram link -->
-      <a href="https://www.instagram.com/vermindick/"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="social-btn"
-         data-goatcounter-click="click-instagram-profile"
-         data-goatcounter-title="Instagram Profile">
-        ⚡ Instagram (@vermindick)
-      </a>
+    <!-- ASCII Boombox / Cassette Console -->
+    <div class="ascii-wrapper">
+      <pre class="ascii-art">
+   .___________________________________.
+   | [##]   ♫ VERMINDICK_AUDIO ♫   [##] |
+   |  .-.    ____________________   .-. |
+   | ( O )  | ◄◄  ►  ►►  ❚❚  ◼  |  ( O )|
+   |  '-'   |___________________|   '-' |
+   |_____[ BASS: +10dB ]__[ 192kbps ]___|
+      </pre>
     </div>
 
-    <p class="footer-glitch">⚡ 100% RAW SOUND // NO TRACKING COOKIES ⚡</p>
+    <!-- Status Flags -->
+    <div class="status-row">
+      <div class="rec-badge">
+        <div class="rec-circle"></div>
+        <span>AUDIO_STREAM</span>
+      </div>
+      <span class="format-badge">STEREO / 44.1kHz</span>
+    </div>
+
+    <!-- Equalizer Spectrum Wave -->
+    <div class="spectrum">
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+    </div>
+
+    <h1 class="track-title">UNRELEASED CUT #01</h1>
+    <p class="track-artist">&gt; ARTIST: @VERMINDICK</p>
+
+    <!-- The Rickroll Hook with GoatCounter Click Tracker -->
+    <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="play-btn"
+       data-goatcounter-click="rickroll-first-song"
+       data-goatcounter-title="Played Rickroll (this is my first song :) )">
+      ▶ this is my first song :)
+    </a>
+
+    <!-- Secondary profile redirect -->
+    <a href="https://www.instagram.com/vermindick/"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="sub-btn"
+       data-goatcounter-click="click-instagram-profile"
+       data-goatcounter-title="Instagram Profile">
+      [+] follow my ig @vermindick
+    </a>
+
+    <div class="system-footer">
+      <span>SERVER: GITHUB_PAGES</span>
+      <span>ANALYTICS: ACTIVE</span>
+    </div>
   </div>
 
   <!-- GoatCounter Analytics Script -->
