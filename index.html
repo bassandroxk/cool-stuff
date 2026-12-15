@@ -1,332 +1,429 @@
-<html>
+<html></html>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>📼 [VERMINDICK] :: UNRELEASED_TAPE.wav</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>⛧ [VERMINDICK] :: RITUAL_TRANSMISSION.wav ⛧</title>
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      background-color: #050508;
-      color: #00ff66;
+      background-color: #050002;
+      color: #ff1133;
       font-family: "Courier New", Courier, monospace;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 16px 12px;
+      padding: 12px 10px;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* CRT Scanline overlay effect */
+    /* Grimy Blood-Red CRT Scanlines & Vignette */
     body::before {
       content: " ";
       display: block;
       position: fixed;
       top: 0; left: 0; bottom: 0; right: 0;
-      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.45) 50%), 
-                  linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.04));
+      background: radial-gradient(circle at center, rgba(30, 0, 5, 0.2) 0%, rgba(0, 0, 0, 0.85) 100%),
+                  linear-gradient(rgba(10, 0, 3, 0) 50%, rgba(0, 0, 0, 0.65) 50%), 
+                  linear-gradient(90deg, rgba(255, 0, 0, 0.05), rgba(0, 0, 0, 0.02), rgba(255, 0, 0, 0.05));
       z-index: 999;
-      background-size: 100% 3px, 6px 100%;
+      background-size: 100% 100%, 100% 3px, 6px 100%;
       pointer-events: none;
     }
 
-    /* Top Marquee Warning */
+    /* Top Warning Ticker */
     .ticker {
       width: 100%;
       max-width: 440px;
-      background: #ff0055;
-      color: #ffffff;
+      background: #2a0006;
+      color: #ff2244;
       font-size: 11px;
       font-weight: 900;
-      padding: 4px 0;
-      margin-bottom: 12px;
-      border: 2px solid #00ff66;
-      box-shadow: 4px 4px 0px #00e5ff;
+      padding: 6px 0;
+      margin-bottom: 10px;
+      border: 2px solid #ff1133;
+      box-shadow: 0 0 12px rgba(255, 0, 40, 0.6);
       overflow: hidden;
       white-space: nowrap;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
+      letter-spacing: 2px;
+      text-shadow: 0 0 6px #ff0022;
     }
 
     .ticker-inner {
       display: inline-block;
-      animation: scroll 9s linear infinite;
+      animation: cursed-scroll 13s linear infinite;
     }
 
-    @keyframes scroll {
+    @keyframes cursed-scroll {
       0% { transform: translateX(100%); }
       100% { transform: translateX(-100%); }
     }
 
-    /* Main Console Container */
+    /* Main Altar Console Chassis */
     .terminal-box {
-      background: #0d0d14;
-      border: 3px solid #00ff66;
-      border-radius: 12px;
-      padding: 20px 14px;
+      background: #0a0104;
+      border: 2px solid #ff1133;
+      border-radius: 10px;
+      padding: 16px 12px;
       width: 100%;
       max-width: 440px;
       text-align: center;
-      box-shadow: 6px 6px 0px #ff0055, 12px 12px 0px #00e5ff;
+      box-shadow: 0 0 25px rgba(255, 0, 40, 0.35), inset 0 0 15px rgba(255, 0, 0, 0.15);
       position: relative;
     }
 
-    /* Terminal Window Header Bar */
+    /* Top Deck Bar */
     .window-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #1a1a2b;
-      border: 1px solid #33334d;
-      padding: 4px 8px;
-      margin-bottom: 14px;
+      background: #190108;
+      border: 1px solid #4a0011;
+      padding: 6px 10px;
+      margin-bottom: 12px;
       font-size: 11px;
-      color: #ffff00;
+      color: #ff6680;
+      letter-spacing: 1px;
     }
 
-    .window-dots {
+    .sigil-mark {
+      color: #ff1133;
+      font-size: 14px;
+      animation: flicker 1.8s infinite;
+    }
+
+    @keyframes flicker {
+      0%, 100% { opacity: 1; filter: drop-shadow(0 0 4px #ff0022); }
+      50% { opacity: 0.4; }
+      72% { opacity: 0.85; }
+    }
+
+    /* Occult Telemetry HUD */
+    .hud-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #020001;
+      border: 1px dashed #5c0014;
+      padding: 6px 8px;
+      margin-bottom: 12px;
+      font-size: 10px;
+      text-align: left;
+    }
+
+    .hud-item {
       display: flex;
-      gap: 5px;
+      justify-content: space-between;
+      color: #884455;
     }
 
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      display: inline-block;
+    .hud-val {
+      color: #ff2244;
+      font-weight: bold;
+      text-shadow: 0 0 4px #ff0022;
     }
-    .dot.r { background: #ff0055; }
-    .dot.y { background: #ffee00; }
-    .dot.g { background: #00ff66; }
 
-    /* ASCII Boombox Canvas */
+    /* ASCII Sigil / Inverted Pentagram Enclosure */
     .ascii-wrapper {
       background: #000000;
-      border: 2px solid #ff0055;
-      padding: 10px 4px;
-      margin-bottom: 14px;
+      border: 2px solid #6b0016;
+      padding: 8px 2px;
+      margin-bottom: 12px;
       border-radius: 6px;
-      box-shadow: inset 0 0 10px rgba(255, 0, 85, 0.4);
+      box-shadow: inset 0 0 16px rgba(255, 0, 30, 0.4);
     }
 
     .ascii-art {
       font-family: monospace;
-      font-size: 10px;
-      line-height: 1.12;
-      color: #00e5ff;
-      text-shadow: 0 0 6px #00e5ff;
+      font-size: 8.5px;
+      line-height: 1.1;
+      color: #ff2244;
+      text-shadow: 0 0 7px #ff0022;
       white-space: pre;
       overflow-x: auto;
       margin: 0 auto;
     }
 
-    /* Blinking REC indicator */
+    /* Status Indicator Row */
     .status-row {
       display: flex;
-      justify-content: space-around;
+      justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       font-size: 11px;
       font-weight: 700;
+      padding: 0 4px;
     }
 
-    .rec-badge {
+    .blood-badge {
       display: flex;
       align-items: center;
       gap: 6px;
-      color: #ff0055;
+      color: #ff1133;
     }
 
-    .rec-circle {
+    .blood-orb {
       width: 10px;
       height: 10px;
-      background: #ff0055;
+      background: #ff1133;
       border-radius: 50%;
-      animation: blink 0.8s infinite;
+      box-shadow: 0 0 8px #ff0022;
+      animation: pulse-red 0.9s infinite alternate;
     }
 
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.1; }
+    @keyframes pulse-red {
+      0% { transform: scale(0.85); opacity: 0.4; }
+      100% { transform: scale(1.15); opacity: 1; filter: drop-shadow(0 0 8px #ff0022); }
     }
 
-    .format-badge {
-      color: #ffee00;
-      border: 1px solid #ffee00;
+    .cursed-tag {
+      color: #ff8899;
+      border: 1px solid #771122;
       padding: 1px 6px;
       border-radius: 4px;
+      font-size: 10px;
     }
 
-    /* Sound Spectrum Visualizer */
+    /* Cursed Equalizer Visualizer */
     .spectrum {
       display: flex;
       justify-content: center;
       align-items: flex-end;
       gap: 4px;
-      height: 38px;
-      margin-bottom: 16px;
-      background: rgba(0, 0, 0, 0.5);
-      padding: 4px 10px;
+      height: 42px;
+      margin-bottom: 12px;
+      background: #020001;
+      padding: 5px 8px;
       border-radius: 6px;
-      border: 1px solid #222233;
+      border: 1px solid #33000b;
     }
 
     .eq-bar {
       flex: 1;
-      max-width: 12px;
-      background: linear-gradient(to top, #00ff66, #ffee00, #ff0055);
-      border-radius: 2px;
-      animation: jump 0.7s ease-in-out infinite alternate;
+      max-width: 11px;
+      background: linear-gradient(to top, #2b0007, #99001a, #ff1133, #ffffff);
+      border-radius: 1px;
+      animation: blood-jump 0.7s ease-in-out infinite alternate;
     }
 
     .eq-bar:nth-child(1) { height: 12px; animation-delay: 0.05s; }
-    .eq-bar:nth-child(2) { height: 26px; animation-delay: 0.25s; }
-    .eq-bar:nth-child(3) { height: 18px; animation-delay: 0.15s; }
-    .eq-bar:nth-child(4) { height: 34px; animation-delay: 0.4s; }
-    .eq-bar:nth-child(5) { height: 22px; animation-delay: 0.2s; }
-    .eq-bar:nth-child(6) { height: 36px; animation-delay: 0.35s; }
-    .eq-bar:nth-child(7) { height: 16px; animation-delay: 0.1s; }
-    .eq-bar:nth-child(8) { height: 28px; animation-delay: 0.3s; }
-    .eq-bar:nth-child(9) { height: 20px; animation-delay: 0.18s; }
+    .eq-bar:nth-child(2) { height: 26px; animation-delay: 0.22s; }
+    .eq-bar:nth-child(3) { height: 38px; animation-delay: 0.12s; }
+    .eq-bar:nth-child(4) { height: 18px; animation-delay: 0.38s; }
+    .eq-bar:nth-child(5) { height: 34px; animation-delay: 0.18s; }
+    .eq-bar:nth-child(6) { height: 40px; animation-delay: 0.32s; }
+    .eq-bar:nth-child(7) { height: 20px; animation-delay: 0.08s; }
+    .eq-bar:nth-child(8) { height: 30px; animation-delay: 0.28s; }
+    .eq-bar:nth-child(9) { height: 14px; animation-delay: 0.15s; }
 
-    @keyframes jump {
-      0% { height: 6px; }
-      100% { height: 36px; filter: brightness(1.3); }
+    @keyframes blood-jump {
+      0% { height: 4px; opacity: 0.3; }
+      100% { height: 38px; opacity: 1; filter: drop-shadow(0 0 5px #ff1133); }
+    }
+
+    /* Ritual Timeline Bar */
+    .timeline-container {
+      margin-bottom: 14px;
+      background: #030001;
+      border: 1px solid #4a0011;
+      border-radius: 6px;
+      padding: 6px 10px;
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #994455;
+      margin-bottom: 4px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #1a0006;
+      border-radius: 3px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      width: 66.6%;
+      height: 100%;
+      background: linear-gradient(90deg, #660011, #ff1133);
+      box-shadow: 0 0 6px #ff1133;
     }
 
     /* Headings */
     h1.track-title {
-      font-size: 21px;
+      font-size: 19px;
       font-weight: 900;
       color: #ffffff;
       text-transform: uppercase;
       letter-spacing: 1px;
-      text-shadow: 2px 2px 0px #ff0055, -2px -2px 0px #00e5ff;
-      margin-bottom: 4px;
+      text-shadow: 2px 2px 0px #ff0022, -2px -2px 0px #330009;
+      margin-bottom: 2px;
     }
 
     p.track-artist {
       font-size: 12px;
-      color: #00ff66;
-      margin-bottom: 16px;
-      letter-spacing: 1px;
+      color: #ff3355;
+      margin-bottom: 14px;
+      letter-spacing: 1.5px;
     }
 
-    /* Giant Retro Play Trigger Button */
+    /* Primary Rickroll Ritual Button */
     .play-btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
       width: 100%;
       padding: 16px 12px;
-      background: #ffee00;
+      background: #ff1133;
       color: #000000;
       font-family: "Courier New", Courier, monospace;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 900;
       text-decoration: none;
       text-transform: uppercase;
-      border: 3px solid #ffffff;
-      border-radius: 8px;
-      box-shadow: 5px 5px 0px #ff0055;
+      border: 2px solid #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 0 16px rgba(255, 17, 51, 0.7), 4px 4px 0px #3a0008;
       transition: all 0.1s ease;
       cursor: pointer;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
     }
 
     .play-btn:active {
-      transform: translate(4px, 4px);
-      box-shadow: 1px 1px 0px #ff0055;
-      background: #00ff66;
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px #1a0004;
+      background: #ffffff;
+      color: #ff0022;
     }
 
-    /* Sub Button (IG Handle) */
-    .sub-btn {
-      display: block;
-      width: 100%;
-      padding: 11px 12px;
-      background: #000000;
-      color: #00e5ff;
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-      border: 2px solid #00e5ff;
-      border-radius: 6px;
-      box-shadow: 3px 3px 0px #00ff66;
+    /* Dark Soundboard Pad Grid */
+    .fx-deck {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .fx-btn {
+      background: #140005;
+      border: 1px solid #4a0011;
+      color: #ff6680;
+      padding: 8px 4px;
+      font-size: 10px;
+      font-weight: bold;
+      font-family: inherit;
+      border-radius: 4px;
+      cursor: pointer;
       transition: all 0.1s ease;
     }
 
-    .sub-btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0px #00ff66;
+    .fx-btn:active {
+      background: #ff1133;
+      color: #000000;
+      box-shadow: 0 0 8px #ff1133;
     }
 
-    /* Terminal Footer */
+    /* Deck Footer */
     .system-footer {
-      margin-top: 16px;
       font-size: 10px;
-      color: #666688;
+      color: #662233;
       display: flex;
       justify-content: space-between;
-      border-top: 1px dashed #33334d;
+      border-top: 1px dashed #33000b;
       padding-top: 8px;
     }
   </style>
 </head>
 <body>
 
-  <!-- Cyber Ticker Banner -->
+  <!-- Top Cursed Marquee -->
   <div class="ticker">
     <div class="ticker-inner">
-      ⚠ RAW AUDIO DROP ⚠ UNCOMPRESSED FLAC ⚠ TAP BUTTON TO DECRYPT ⚠ VERMINDICK AUDIO LABS ⚠
+      ⛧ CURSED BROADCAST // TRANSMISSION 666 // TAP BELOW TO COMMENCE // VERMINDICK SEPULCHRE ⛧
     </div>
   </div>
 
-  <!-- Main Terminal Card -->
+  <!-- Altar Chassis -->
   <div class="terminal-box">
 
+    <!-- Header bar -->
     <div class="window-bar">
-      <div class="window-dots">
-        <span class="dot r"></span>
-        <span class="dot y"></span>
-        <span class="dot g"></span>
-      </div>
-      <span>PLAYER_v2.06.exe</span>
-      <span>[LIVE]</span>
+      <span class="sigil-mark">⛧ 🜏</span>
+      <span>RITUAL_DECK_666.wav</span>
+      <span id="clock-display">03:33</span>
     </div>
 
-    <!-- ASCII Boombox / Cassette Console -->
+    <!-- Telemetry HUD -->
+    <div class="hud-grid">
+      <div class="hud-item">
+        <span>SOUL_RES:</span>
+        <span class="hud-val" id="res-val">--x--</span>
+      </div>
+      <div class="hud-item">
+        <span>REALM_TZ:</span>
+        <span class="hud-val" id="tz-val">AUTO</span>
+      </div>
+      <div class="hud-item">
+        <span>VESSEL:</span>
+        <span class="hud-val" id="os-val">DETECTING</span>
+      </div>
+      <div class="hud-item">
+        <span>HEX_STATUS:</span>
+        <span class="hud-val" style="color:#ff1133;">BOUND</span>
+      </div>
+    </div>
+
+    <!-- Inverted Pentagram ASCII Graphic -->
     <div class="ascii-wrapper">
       <pre class="ascii-art">
-   .___________________________________.
-   | [##]   ♫ VERMINDICK_AUDIO ♫   [##] |
-   |  .-.    ____________________   .-. |
-   | ( O )  | ◄◄  ►  ►►  ❚❚  ◼  |  ( O )|
-   |  '-'   |___________________|   '-' |
-   |_____[ BASS: +10dB ]__[ 192kbps ]___|
+             .::.
+            : ⛧ :
+         .   \ /   .
+      :---.---|---.---:
+       \   \  |  /   /
+        \   \ | /   /
+         \   \|/   /
+          >---|---<
+         /   /|\   \
+        /   / | \   \
+       /   /  |  \   \
+      :---'---|---'---:
+         '   / \   '
+            : 🜏 :
+             '::'
+ ♫ [VERMINDICK :: UNHOLY CHORUS] ♫
       </pre>
     </div>
 
-    <!-- Status Flags -->
+    <!-- Status Indicator Row -->
     <div class="status-row">
-      <div class="rec-badge">
-        <div class="rec-circle"></div>
-        <span>AUDIO_STREAM</span>
+      <div class="blood-badge">
+        <span class="blood-orb"></span>
+        <span>BLOOD_PACT: ACTIVE</span>
       </div>
-      <span class="format-badge">STEREO / 44.1kHz</span>
+      <span class="cursed-tag">SEAL_666</span>
+      <span style="color:#ff3355;">CH_ABYSS</span>
     </div>
 
-    <!-- Equalizer Spectrum Wave -->
+    <!-- Cursed Equalizer Spectrum -->
     <div class="spectrum">
       <div class="eq-bar"></div>
       <div class="eq-bar"></div>
@@ -339,34 +436,112 @@
       <div class="eq-bar"></div>
     </div>
 
-    <h1 class="track-title">UNRELEASED CUT #01</h1>
-    <p class="track-artist">&gt; ARTIST: @VERMINDICK</p>
+    <!-- Timeline Progress -->
+    <div class="timeline-container">
+      <div class="timeline-header">
+        <span>03:33</span>
+        <span style="color:#ff1133;">ETERNITY: 66.6%</span>
+        <span>06:66</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill"></div>
+      </div>
+    </div>
 
-    <!-- The Rickroll Hook with GoatCounter Click Tracker -->
+    <!-- Track Information -->
+    <h1 class="track-title">UNRELEASED_01.mp3</h1>
+    <p class="track-artist">CONJURED BY @VERMINDICK</p>
+
+    <!-- Primary Rickroll Action Button -->
     <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
        target="_blank"
        rel="noopener noreferrer"
        class="play-btn"
        data-goatcounter-click="rickroll-first-song"
-       data-goatcounter-title="Played Rickroll (this is my first song :) )">
-      ▶ this is my first song :)
+       data-goatcounter-title="Clicked Rickroll: This is my first song :)">
+      ⛧ this is my first song :) ⛧
     </a>
 
-    <!-- Secondary profile redirect -->
-    <a href="https://www.instagram.com/vermindick/"
-       target="_blank"
-       rel="noopener noreferrer"
-       class="sub-btn"
-       data-goatcounter-click="click-instagram-profile"
-       data-goatcounter-title="Instagram Profile">
-      [+] follow my ig @vermindick
-    </a>
-
-    <div class="system-footer">
-      <span>SERVER: GITHUB_PAGES</span>
-      <span>ANALYTICS: ACTIVE</span>
+    <!-- Cursed Web Audio Soundboard -->
+    <div class="fx-deck">
+      <button class="fx-btn" onclick="playCursedTone(110, 'sawtooth', 'fx-drone')">💀 ABYSS_DRONE</button>
+      <button class="fx-btn" onclick="playCursedTone(666, 'square', 'fx-tritone')">🜏 TRITONE_HEX</button>
+      <button class="fx-btn" onclick="playCursedTone(88, 'triangle', 'fx-sub-quake')">🔥 SUB_QUAKE</button>
     </div>
+
+    <!-- Altar Footer -->
+    <div class="system-footer">
+      <span>ALTAR_ONLINE</span>
+      <span>TELEMETRY: BOUND</span>
+      <span>HEX: #666</span>
+    </div>
+
   </div>
+
+  <!-- Web Audio Synthesizer & Telemetry Scripts -->
+  <script>
+    // 1. Clock Display (Occult Hex Clock)
+    function updateClock() {
+      const now = new Date();
+      const hrs = String(now.getHours()).padStart(2, '0');
+      const mins = String(now.getMinutes()).padStart(2, '0');
+      const clockEl = document.getElementById('clock-display');
+      if (clockEl) clockEl.innerText = `${hrs}:${mins}`;
+    }
+    updateClock();
+    setInterval(updateClock, 10000);
+
+    // 2. Client-Side Telemetry
+    try {
+      document.getElementById('res-val').innerText = `${window.screen.width}x${window.screen.height}`;
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      document.getElementById('tz-val').innerText = tz.split('/')[1] || tz.slice(0, 8);
+      const ua = navigator.userAgent;
+      let os = "UNKNOWN";
+      if (/Android/i.test(ua)) os = "ANDROID";
+      else if (/iPhone|iPad/i.test(ua)) os = "IOS";
+      else if (/Windows/i.test(ua)) os = "WINDOWS";
+      else if (/Mac/i.test(ua)) os = "MACOS";
+      document.getElementById('os-val').innerText = os;
+    } catch(e) {}
+
+    // 3. Low-Frequency Horror Synth Engine
+    let audioCtx = null;
+    function playCursedTone(freq, type, tag) {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        
+        // Eerie pitch slide downwards
+        osc.frequency.exponentialRampToValueAtTime(freq * 0.45, audioCtx.currentTime + 0.45);
+        
+        gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45);
+        
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.46);
+
+        // Log soundboard trigger to GoatCounter
+        if (window.goatcounter && window.goatcounter.count) {
+          window.goatcounter.count({
+            path: tag,
+            title: `Cursed FX: ${tag}`,
+            event: true
+          });
+        }
+      } catch(err) {}
+    }
+  </script>
 
   <!-- GoatCounter Analytics Script -->
   <script data-goatcounter="https://bassandroxk.goatcounter.com/count"
