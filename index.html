@@ -1,103 +1,196 @@
+<html>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Connect with @vermindick</title>
+  <title>@vermindick | New Music</title>
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(135deg, #0f0f14 0%, #1c1c28 100%);
+      background: radial-gradient(circle at 50% 10%, #1e1b4b 0%, #09090b 100%);
       color: #ffffff;
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
-      padding: 20px;
+      padding: 24px 16px;
     }
+
     .card {
-      background: #252533;
-      border: 1px solid #38384d;
-      border-radius: 20px;
-      padding: 36px 24px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 28px;
+      padding: 32px 22px;
       width: 100%;
-      max-width: 380px;
+      max-width: 390px;
       text-align: center;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
     }
-    .avatar-circle {
-      width: 76px;
-      height: 76px;
+
+    /* Album Cover / Artwork Style Graphic */
+    .artwork {
+      width: 140px;
+      height: 140px;
+      border-radius: 20px;
+      margin: 0 auto 20px auto;
+      background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #3b82f6 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(139, 92, 246, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .artwork .vinyl-groove {
+      width: 110px;
+      height: 110px;
       border-radius: 50%;
-      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      border: 2px dashed rgba(255, 255, 255, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 16px auto;
-      font-size: 30px;
-      font-weight: bold;
     }
+
+    .artwork .music-note {
+      font-size: 42px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      background: rgba(236, 72, 153, 0.2);
+      border: 1px solid rgba(236, 72, 153, 0.5);
+      color: #f472b6;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
     h1 {
       font-size: 22px;
-      margin-bottom: 8px;
-      letter-spacing: 0.3px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin-bottom: 6px;
     }
-    p.subtitle {
+
+    p.artist {
       font-size: 14px;
-      color: #b0b0c5;
-      margin-bottom: 26px;
-      line-height: 1.4;
+      color: #a1a1aa;
+      margin-bottom: 24px;
     }
-    .ig-btn {
-      display: block;
+
+    .buttons-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Main Featured Song Button */
+    .song-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
       width: 100%;
-      padding: 15px 20px;
-      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #ef4444 0%, #ec4899 50%, #8b5cf6 100%);
       color: #ffffff;
       text-decoration: none;
       font-size: 16px;
-      font-weight: 600;
-      border-radius: 12px;
+      font-weight: 700;
+      border-radius: 16px;
+      box-shadow: 0 10px 24px rgba(236, 72, 153, 0.35);
       transition: transform 0.15s ease, opacity 0.15s ease;
     }
-    .ig-btn:active {
+
+    .song-btn:active {
       transform: scale(0.97);
       opacity: 0.9;
     }
-    .privacy-note {
-      margin-top: 24px;
+
+    /* Secondary Profile Link */
+    .sub-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e4e4e7;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 14px;
+      transition: background 0.15s ease;
+    }
+
+    .sub-btn:active {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .privacy-caption {
+      margin-top: 22px;
       font-size: 11px;
-      color: #777790;
-      line-height: 1.4;
+      color: #71717a;
     }
   </style>
 </head>
 <body>
 
   <div class="card">
-    <div class="avatar-circle">@</div>
-    <h1>@vermindick</h1>
-    <p class="subtitle">Tap below to view my official Instagram profile.</p>
+    <!-- Album Artwork Card -->
+    <div class="artwork">
+      <div class="vinyl-groove">
+        <span class="music-note">🎵</span>
+      </div>
+    </div>
 
-    <!-- The data-goatcounter-* attributes log a dedicated click event when tapped -->
-    <a href="https://www.instagram.com/vermindick/"
-       class="ig-btn"
-       data-goatcounter-click="click-instagram-vermindick"
-       data-goatcounter-title="Clicked Instagram Button (@vermindick)">
-      Open Instagram Profile
-    </a>
+    <span class="badge">Debut Release</span>
+    <h1>New Release</h1>
+    <p class="artist">Produced & Shared by @vermindick</p>
 
-    <p class="privacy-note">
-      This page uses cookieless, privacy-respecting aggregate analytics to count visits and link clicks.
-    </p>
+    <div class="buttons-container">
+      <!-- The Rickroll Link with dedicated GoatCounter click tracking -->
+      <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="song-btn"
+         data-goatcounter-click="rickroll-first-song"
+         data-goatcounter-title="Played Rickroll (this is my first song :) )">
+        ▶️ this is my first song :)
+      </a>
+
+      <!-- Optional clean back-link to Instagram -->
+      <a href="https://www.instagram.com/vermindick/"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="sub-btn"
+         data-goatcounter-click="click-instagram-profile"
+         data-goatcounter-title="Instagram Profile">
+        📸 Follow on Instagram
+      </a>
+    </div>
+
+    <p class="privacy-caption">Anonymous aggregate analytics active</p>
   </div>
 
-  <!-- GoatCounter Analytics Script: Replace 'bassandroxk' below ONLY if you chose a different code in Step 1 -->
+  <!-- GoatCounter Analytics Script -->
   <script data-goatcounter="https://bassandroxk.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 
