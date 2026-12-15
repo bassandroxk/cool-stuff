@@ -1,10 +1,10 @@
-<html>
+<html></html>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>@vermindick | New Music</title>
+  <title>★ VERMINDICK // NEW DROP ★</title>
   <style>
     * {
       box-sizing: border-box;
@@ -12,182 +12,276 @@
       padding: 0;
     }
 
+    /* Wild neon retro background with subtle cyber grid */
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at 50% 10%, #1e1b4b 0%, #09090b 100%);
+      font-family: "Courier New", Courier, monospace, -apple-system, sans-serif;
+      background-color: #0d001a;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 0, 128, 0.3) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(0, 255, 255, 0.25) 0%, transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
       color: #ffffff;
-      display: flex;
-      justify-content: center;
-      align-items: center;
       min-height: 100vh;
-      padding: 24px 16px;
-    }
-
-    .card {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-radius: 28px;
-      padding: 32px 22px;
-      width: 100%;
-      max-width: 390px;
-      text-align: center;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
-    }
-
-    /* Album Cover / Artwork Style Graphic */
-    .artwork {
-      width: 140px;
-      height: 140px;
-      border-radius: 20px;
-      margin: 0 auto 20px auto;
-      background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #3b82f6 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 12px 28px rgba(139, 92, 246, 0.4);
-      position: relative;
+      padding: 20px 14px;
+      overflow-x: hidden;
+    }
+
+    /* Top marquee scrolling banner */
+    .marquee-container {
+      width: 100%;
+      max-width: 420px;
+      background: #ffe600;
+      color: #000000;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 6px 0;
+      margin-bottom: 16px;
+      border: 3px solid #000000;
+      box-shadow: 4px 4px 0px #ff007f;
       overflow: hidden;
-    }
-
-    .artwork .vinyl-groove {
-      width: 110px;
-      height: 110px;
-      border-radius: 50%;
-      border: 2px dashed rgba(255, 255, 255, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .artwork .music-note {
-      font-size: 42px;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 4px 12px;
-      background: rgba(236, 72, 153, 0.2);
-      border: 1px solid rgba(236, 72, 153, 0.5);
-      color: #f472b6;
-      border-radius: 20px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
+      white-space: nowrap;
       text-transform: uppercase;
-      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .marquee-content {
+      display: inline-block;
+      animation: marquee 10s linear infinite;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Maximalist Card */
+    .box {
+      background: #14052b;
+      border: 4px solid #00ffff;
+      border-radius: 18px;
+      padding: 24px 18px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 8px 8px 0px #ff007f, 16px 16px 0px #ffe600;
+      position: relative;
+    }
+
+    /* ASCII Artwork Display */
+    .ascii-art {
+      font-family: monospace;
+      font-size: 11px;
+      line-height: 1.15;
+      color: #00ffcc;
+      text-shadow: 0 0 8px rgba(0, 255, 204, 0.8);
+      background: #000000;
+      border: 2px dashed #ff007f;
+      border-radius: 12px;
+      padding: 12px 6px;
+      margin-bottom: 16px;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    /* Animated CSS Audio Equalizer */
+    .equalizer {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 5px;
+      height: 36px;
+      margin: 14px auto;
+    }
+
+    .bar {
+      width: 8px;
+      background: linear-gradient(to top, #ffe600, #ff007f, #00ffff);
+      border-radius: 3px;
+      animation: bounce 0.8s ease-in-out infinite alternate;
+    }
+
+    .bar:nth-child(1) { height: 18px; animation-delay: 0.1s; }
+    .bar:nth-child(2) { height: 32px; animation-delay: 0.35s; }
+    .bar:nth-child(3) { height: 14px; animation-delay: 0.15s; }
+    .bar:nth-child(4) { height: 28px; animation-delay: 0.45s; }
+    .bar:nth-child(5) { height: 36px; animation-delay: 0.25s; }
+    .bar:nth-child(6) { height: 20px; animation-delay: 0.5s; }
+    .bar:nth-child(7) { height: 30px; animation-delay: 0.2s; }
+
+    @keyframes bounce {
+      0% { height: 8px; opacity: 0.6; }
+      100% { height: 36px; opacity: 1; filter: drop-shadow(0 0 6px #ff007f); }
+    }
+
+    /* Title & Tags */
+    .tag {
+      display: inline-block;
+      background: #ff007f;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 4px 10px;
+      border: 2px solid #000;
+      box-shadow: 2px 2px 0px #00ffff;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      transform: rotate(-2deg);
     }
 
     h1 {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-      margin-bottom: 6px;
+      font-size: 26px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #fffb00;
+      text-shadow: 3px 3px 0px #ff007f;
+      margin-bottom: 4px;
     }
 
-    p.artist {
-      font-size: 14px;
-      color: #a1a1aa;
-      margin-bottom: 24px;
+    p.artist-sub {
+      font-size: 13px;
+      color: #00ffff;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-shadow: 0 0 6px rgba(0, 255, 255, 0.5);
     }
 
-    .buttons-container {
+    .btn-stack {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
-    /* Main Featured Song Button */
-    .song-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
+    /* Giant Rickroll Song Button */
+    .rick-btn {
+      display: block;
       width: 100%;
-      padding: 16px 20px;
-      background: linear-gradient(135deg, #ef4444 0%, #ec4899 50%, #8b5cf6 100%);
-      color: #ffffff;
+      padding: 18px 14px;
+      background: linear-gradient(90deg, #ff007f, #ffe600, #00ffff);
+      background-size: 200% auto;
+      color: #000000;
+      font-family: "Courier New", Courier, monospace, sans-serif;
+      font-size: 18px;
+      font-weight: 900;
       text-decoration: none;
-      font-size: 16px;
-      font-weight: 700;
-      border-radius: 16px;
-      box-shadow: 0 10px 24px rgba(236, 72, 153, 0.35);
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      text-transform: uppercase;
+      border: 3px solid #ffffff;
+      border-radius: 14px;
+      box-shadow: 5px 5px 0px #ffffff;
+      transition: all 0.15s ease;
+      animation: shift-bg 3s linear infinite;
     }
 
-    .song-btn:active {
-      transform: scale(0.97);
-      opacity: 0.9;
+    @keyframes shift-bg {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .rick-btn:active {
+      transform: translate(4px, 4px);
+      box-shadow: 1px 1px 0px #ffffff;
     }
 
     /* Secondary Profile Link */
-    .sub-btn {
+    .social-btn {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       width: 100%;
-      padding: 13px 18px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #e4e4e7;
-      text-decoration: none;
+      padding: 12px 14px;
+      background: #000000;
+      color: #00ffff;
+      font-weight: 700;
       font-size: 14px;
-      font-weight: 600;
-      border-radius: 14px;
-      transition: background 0.15s ease;
+      text-decoration: none;
+      border: 2px solid #00ffff;
+      border-radius: 10px;
+      box-shadow: 4px 4px 0px #ff007f;
+      transition: all 0.15s ease;
     }
 
-    .sub-btn:active {
-      background: rgba(255, 255, 255, 0.12);
+    .social-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px #ff007f;
     }
 
-    .privacy-caption {
-      margin-top: 22px;
-      font-size: 11px;
-      color: #71717a;
+    /* Footer / Ticker */
+    .footer-glitch {
+      margin-top: 20px;
+      font-size: 10px;
+      color: #9d8db3;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
     }
   </style>
 </head>
 <body>
 
-  <div class="card">
-    <!-- Album Artwork Card -->
-    <div class="artwork">
-      <div class="vinyl-groove">
-        <span class="music-note">🎵</span>
-      </div>
+  <!-- Top Scrolling Tape Ticker -->
+  <div class="marquee-container">
+    <div class="marquee-content">
+      ★ UNRELEASED MASTER TRACK ★ PLAY AT MAXIMUM VOLUME ★ DIRECT CASSETTE RIP ★ VERMINDICK EXCLUSIVE ★
+    </div>
+  </div>
+
+  <div class="box">
+    <!-- ASCII Cassette Tape Artwork -->
+    <pre class="ascii-art">
+ _________________________________
+|  _____________________________  |
+| | ♫  SIDE A: "MY FIRST SONG"  | |
+| |_____________________________| |
+|    (O)                 (O)      |
+|    | |===|=========|===| |      |
+|____\_/___[ 45 RPM ]____\_/______|
+    </pre>
+
+    <!-- Animated Equalizer Bars -->
+    <div class="equalizer">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
     </div>
 
-    <span class="badge">Debut Release</span>
-    <h1>New Release</h1>
-    <p class="artist">Produced & Shared by @vermindick</p>
+    <span class="tag">✦ WORLD PREMIERE ✦</span>
+    <h1>DEBUT SINGLE</h1>
+    <p class="artist-sub">PRODUCED BY @VERMINDICK</p>
 
-    <div class="buttons-container">
-      <!-- The Rickroll Link with dedicated GoatCounter click tracking -->
+    <div class="btn-stack">
+      <!-- Rickroll Hook with GoatCounter tracking -->
       <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
          target="_blank"
          rel="noopener noreferrer"
-         class="song-btn"
+         class="rick-btn"
          data-goatcounter-click="rickroll-first-song"
          data-goatcounter-title="Played Rickroll (this is my first song :) )">
-        ▶️ this is my first song :)
+        ▶ this is my first song :)
       </a>
 
-      <!-- Optional clean back-link to Instagram -->
+      <!-- Secondary Instagram link -->
       <a href="https://www.instagram.com/vermindick/"
          target="_blank"
          rel="noopener noreferrer"
-         class="sub-btn"
+         class="social-btn"
          data-goatcounter-click="click-instagram-profile"
          data-goatcounter-title="Instagram Profile">
-        📸 Follow on Instagram
+        ⚡ Instagram (@vermindick)
       </a>
     </div>
 
-    <p class="privacy-caption">Anonymous aggregate analytics active</p>
+    <p class="footer-glitch">⚡ 100% RAW SOUND // NO TRACKING COOKIES ⚡</p>
   </div>
 
   <!-- GoatCounter Analytics Script -->
